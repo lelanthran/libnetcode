@@ -2,6 +2,8 @@
 1. Cosmetic updates to build output.
 2. Changed accept4() to SOCK_NONBLOCK so that signal interrupt causes an error
    return.
+3. TCP server function takes interface address and backlog.
+4. Both UDP and TCP server functions return the port that was bound.
 
 # v1.0.3 - Sun 09 Jan 2022 00:06:25 SAST
 1. Added support for enumerating all the interfaces on Linux. Still need to

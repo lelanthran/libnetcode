@@ -1,0 +1,39 @@
+CompileFlags:
+  Add:
+    - -I.
+    - -I./include
+    - -I/home/lelanthran/opensource/github/include/x86_64-linux-gnu
+    - -I/home/lelanthran/src/misc/llms/include/
+    - -Dbvks_version='"0.0.1"'
+    - -DBUILD_TIMESTAMP='"201909162104"'
+    - -DPLATFORM_POSIX=1
+    - -Wunused-variable
+    - -Werror=unused-parameter
+    - -Wdouble-promotion
+    - -Wsign-conversion
+    - -std=c17
+    - -W -Wall -Wformat -Wformat=2 -Wconversion -Wimplicit-fallthrough 
+    - -Wsign-compare -Werror=sign-compare
+    - -Werror=format-security
+    - -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3
+    - -D_GLIBCXX_ASSERTIONS
+    - -fstack-clash-protection
+    - -fstack-protector-strong
+    - -Wl,-z,nodlopen
+    - -Wl,-z,noexecstack
+    - -Wl,-z,relro
+    - -Wl,-z,now
+    - -Wl,--as-needed
+    - -Wl,--no-copy-dt-needed-entries
+    - -Wtrampolines
+    - -fcf-protection=full
+    - -fno-delete-null-pointer-checks
+    - -fno-strict-overflow
+    - -fno-strict-aliasing
+    - -Werror=implicit
+    - -Werror=incompatible-pointer-types
+    - -Werror=int-conversion
+    - -fexceptions
+    - -Werror
+
+

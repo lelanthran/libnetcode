@@ -12,7 +12,8 @@ extern "C" {
    /* Set up a listening socket on the specified port. On success
     * the fd of the connected socket is returned. On error -1 is returned.
     */
-   int netcode_tcp_server (size_t port);
+   int netcode_tcp_server (size_t port, const char *in_addr, int backlog,
+                           uint16_t *assigned_port);
 
    /* Accept a client connection on a listening fd. If addr is not NULL, then
     * it is allocated and filled with the IP address of the remote peer. If

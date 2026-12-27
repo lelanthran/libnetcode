@@ -89,7 +89,7 @@ int udp_test (void)
 
    printf ("CLIENT-UDP: Setting up datagram socket ... ");
 
-   if ((udp_socket = netcode_udp_socket (NETCODE_TEST_UDP_CLIENT_PORT, NULL)) < 0) {
+   if ((udp_socket = netcode_udp_socket (NETCODE_TEST_UDP_CLIENT_PORT, NULL, NULL)) < 0) {
       NETCODE_UTIL_LOG ("CLIENT-UDP: Failed to initialise socket, error %i [%s.\n",
                         netcode_util_errno (),
                         netcode_util_strerror (netcode_util_errno ()));

@@ -80,7 +80,8 @@ int accept4(int sockfd, struct sockaddr *addr, socklen_t *addrlen, int flags);
 #endif
 
 
-int netcode_tcp_server (size_t port)
+int netcode_tcp_server (size_t port, const char *in_addr, int backlog,
+                        uint16_t *assigned_port)
 {
    /* ****************************************
     * 1. Call socket() to create a socket
@@ -96,7 +97,7 @@ int netcode_tcp_server (size_t port)
    struct sockaddr_in addr;
 
    addr.sin_family = AF_INET;
-   addr.sin_addr.s_addr = INADDR_ANY;
+   addr.sin_addr.s_addr = inet_addr (in_addr);
    addr.sin_port = htons ((uint16_t)port);
    int fd = -1;
    if (port==0) {
@@ -113,11 +114,22 @@ int netcode_tcp_server (size_t port)
       close (fd); fd = -1;
       return -1;
    }
-   if (listen (fd, 1)!=0) {
+   if (listen (fd, backlog) != 0) {
       // NETCODE_UTIL_LOG ("listen() failed\n");
       close (fd); fd = -1;
       return -1;
    }
+  if (assigned_port) {
+     struct sockaddr_in bound_addr;
+     socklen_t len = sizeof bound_addr;
+
+     if (getsockname (fd, (struct sockaddr *)&bound_addr, &len) != 0) {
+        close (fd);
+        return -1;
+     }
+
+     *assigned_port = ntohs (bound_addr.sin_port);
+  }
    return fd;
 }
 

@@ -14,14 +14,13 @@ extern "C" {
    // the port specified and, on sending, will send to the host
    // specified on the port specified.
    //
-   // The port number is mandatory. The default_host is optional and
-   // can be NULL. If no host is specified _udp_send() will fail unless
-   // a host is provided.
+   // The port number is mandatory. The local_addr is optional and
+   // can be NULL (listen on all hosts)
    //
-   // On sending, a different host may be specified.
    // On error will return -1 and the error and error message can be
    // retrieved using the _errno() and _strerror() functions.
-   int netcode_udp_socket (uint16_t listen_port, const char *default_host);
+   int netcode_udp_socket (uint16_t listen_port, const char *local_addr,
+                           uint16_t *assigned_port);
 
    // Will wait not less than 'timeout' seconds for a datagram
    // on the port that the socket fd is connected on. When a datagram

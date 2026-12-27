@@ -34,7 +34,7 @@ static int tcp_test (void)
 
    printf ("SERVER-TCP: Listening on [%u] ... ", NETCODE_TEST_TCP_PORT);
 
-   if ((listenfd = netcode_tcp_server (NETCODE_TEST_TCP_PORT))<0) {
+   if ((listenfd = netcode_tcp_server (NETCODE_TEST_TCP_PORT, "0.0.0.0", 1, NULL)) < 0) {
       NETCODE_UTIL_LOG ("Failed to listen: [%i:%s].\n",
                          netcode_util_errno (),
                          netcode_util_strerror (netcode_util_errno ()));
@@ -115,7 +115,7 @@ int udp_test (void)
 
    printf ("SERVER-UDP: Setting up datagram socket ... ");
 
-   if ((udp_socket = netcode_udp_socket (NETCODE_TEST_UDP_SERVER_PORT, NULL)) < 0) {
+   if ((udp_socket = netcode_udp_socket (NETCODE_TEST_UDP_SERVER_PORT, NULL, NULL)) < 0) {
       NETCODE_UTIL_LOG ("SERVER-UDP: Failed to initialise socket, error %i [%s.\n",
                         netcode_util_errno (),
                         netcode_util_strerror (netcode_util_errno ()));

@@ -81,7 +81,8 @@ int accept4(int sockfd, struct sockaddr *addr, socklen_t *addrlen, int flags);
 
 #include "netcode_udp.h"
 
-int netcode_udp_socket (uint16_t listen_port, const char *default_host)
+int netcode_udp_socket (uint16_t listen_port, const char *local_addr,
+                        uint16_t *assigned_port)
 {
    int sockfd;
    struct sockaddr_in addr;
@@ -91,8 +92,8 @@ int netcode_udp_socket (uint16_t listen_port, const char *default_host)
    addr.sin_family = AF_INET;
    addr.sin_port = htons (listen_port);
 
-   if (default_host) {
-      if ((host_addr = gethostbyname (default_host))!=NULL) {
+   if (local_addr) {
+      if ((host_addr = gethostbyname (local_addr))!=NULL) {
          memcpy (&addr.sin_addr.s_addr, host_addr->h_addr_list[0],
                  sizeof (addr.sin_addr.s_addr));
       } else {
@@ -107,7 +108,19 @@ int netcode_udp_socket (uint16_t listen_port, const char *default_host)
    }
 
    if ((bind (sockfd, (struct sockaddr*)&addr, sizeof (addr))) < 0) {
+     close (sockfd);
       return -1;
+   }
+   if (assigned_port) {
+     struct sockaddr_in bound_addr;
+     socklen_t len = sizeof bound_addr;
+
+     if (getsockname (sockfd, (struct sockaddr *)&bound_addr, &len) != 0) {
+       close (sockfd);
+       return -1;
+     }
+
+     *assigned_port = ntohs (bound_addr.sin_port);
    }
    return sockfd;
 }
